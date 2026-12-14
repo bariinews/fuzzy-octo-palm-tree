@@ -1485,7 +1485,7 @@ function viewHome() {
   }
   CATK.forEach(function (k) {
     const l = ARTS.filter(function (a) { return a.cat === k; });
-    if (l.length) h += secHead(esc(catName(k)), "#/kutaa/" + k) + '<div class="grid">' + l.slice(0, 4).map(function (a) { return card(a); }).join("") + "</div>";
+    if (l.length) h += secHead(esc(catName(k)), "/category/" + k + ".html") + '<div class="grid">' + l.slice(0, 4).map(function (a) { return card(a); }).join("") + "</div>";
   });
   app.innerHTML = h;
   const mb = document.getElementById("moreB");
@@ -1824,10 +1824,10 @@ function renderChrome() {
   setPh("q", T("searchPh")); setPh("dQ", T("searchPh"));
   const hasMedia = ARTS.some(function (a) { return !!videoOf(a) || galleryOf(a).length > 0; });
   $("#nav").innerHTML = '<a href="#/" data-k="">' + T("home") + "</a>" + (hasMedia ? '<a href="#/viidiyoo" data-k="viidiyoo">▶ ' + T("videos") + "</a>" : "") +
-    liveCats().map(function (k) { return '<a href="#/kutaa/' + k + '" data-k="' + k + '">' + esc(catName(k)) + "</a>"; }).join("");
+    liveCats().map(function (k) { return '<a href="/category/' + k + '.html" data-k="' + k + '">' + esc(catName(k)) + "</a>"; }).join("");
   $("#dNav").innerHTML = '<a href="#/" data-k=""><svg class="ic"><use href="#i-home"/></svg>' + T("home") + "</a>" +
     (hasMedia ? '<a href="#/viidiyoo" data-k="viidiyoo"><svg class="ic"><use href="#u-play"/></svg>' + T("videos") + " &amp; " + T("photos") + "</a>" : "") +
-    liveCats().map(function (k) { return '<a href="#/kutaa/' + k + '" data-k="' + k + '"><svg class="ic"><use href="#i-' + k + '"/></svg>' + esc(catName(k)) + "</a>"; }).join("");
+    liveCats().map(function (k) { return '<a href="/category/' + k + '.html" data-k="' + k + '"><svg class="ic"><use href="#i-' + k + '"/></svg>' + esc(catName(k)) + "</a>"; }).join("");
   $("#dLangT").textContent = T("lang");
   const isBuiltin = BUILTIN.indexOf(LANG) > -1;
   $("#dLang").innerHTML = BUILTIN.map(function (l) {
@@ -1843,7 +1843,7 @@ function renderChrome() {
   els("[data-m]").forEach(function (b) { b.onclick = function () { closeDrawer(); location.hash = "#/" + (b.dataset.m || ""); }; });
   $("[data-lang]").onclick = function () { openModal("lang"); };
   $("#fTag").textContent = T("tagline");
-  $("#fCats").innerHTML = liveCats().map(function (k) { return '<a href="#/kutaa/' + k + '">' + esc(catName(k)) + "</a>"; }).join("");
+  $("#fCats").innerHTML = liveCats().map(function (k) { return '<a href="/category/' + k + '.html">' + esc(catName(k)) + "</a>"; }).join("");
   $("#soc").innerHTML = socials().map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[0] + '">' + s[2] + "</a>"; }).join("");
   $("#copy").textContent = "© " + new Date().getFullYear() + " Barii News. " + T("rights");
   $("#tickL").textContent = T("breaking");
