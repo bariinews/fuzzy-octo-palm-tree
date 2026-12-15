@@ -388,7 +388,7 @@ footer{background:var(--k);color:#a9a9a9;margin-top:30px}
 /* Haaromfame: 12/15/2026, 1:29:29 PM — admin.html'n uume */
 Reflect.set(window, "BARII_SETTINGS", {
  "site": "www.bariinews.com",
- "owner": "Barii News",
+ "owner": "",
  "founded": "",
  "email": "bariinews1@gmail.com",
  "phone": "",
@@ -1601,10 +1601,10 @@ function openReader(id = "") {
     '<div class="rm"><span>' + T("by") + ": <b>" + esc("Barii News") + "</b></span><span>" + fmtDate(a.date || "") + (a.time ? ", " + a.time : "") + "</span><span>" + minText(readMin(a)) + "</span></div>" +
     mediaHtml(a) + '<div id="aiBox"></div><div class="rb">' + body2html(a.body || "") + "</div>" + appBtn(a) + galleryHtml(a) +
     '<div class="rend"><span>' + T("share") + "</span>" +
-    '<a class="pill" target="_blank" rel="noopener" href="https://wa.me/?text=' + t + "%20" + u + '">WhatsApp</a>' +
-    '<a class="pill" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + u + "&text=" + t + '">Telegram</a>' +
-    '<a class="pill" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '">Facebook</a>' +
-    '<a class="pill" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=' + u + "&text=" + t + '">X</a>' +
+    '<a class="pill" rel="noopener" href="https://api.whatsapp.com/send?text=' + t + "%20" + u + '">WhatsApp</a>' +
+    '<a class="pill" rel="noopener" href="https://t.me/share/url?url=' + u + "&text=" + t + '">Telegram</a>' +
+    '<a class="pill" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '">Facebook</a>' +
+    '<a class="pill" rel="noopener" href="https://twitter.com/intent/tweet?url=' + u + "&text=" + t + '">X</a>' +
     '<button class="pill" id="cpL">🔗 ' + T("copy") + "</button></div>";
   $("#cpL").onclick = function () { copyLink(url); };
   $("#dAi").classList.remove("on");
@@ -1636,7 +1636,7 @@ function copyLink(url = "") {
 }
 $("#dSh").onclick = function () {
   if (!curArt) return;
-  const url = location.href;
+  const url = PREVIEW ? location.href : location.origin + "/" + artHref(curArt);
   if (typeof navigator.share === "function") navigator.share({ title: curArt.title, text: curArt.summary, url: url }).catch(function () { /* dhiifame */ });
   else copyLink(url);
 };
