@@ -1748,6 +1748,7 @@ function body2html(t = "") {
   }).join("");
 }
 
+function bnStatic(a) { return location.origin + "/news/" + (String((a && a.id) || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 90) || "story") + ".html"; }
 function openReader(id = "") {
   const a = byId(id);
   if (!a) { closeReader(); view404(); return; }
@@ -1795,7 +1796,7 @@ function copyLink(url = "") {
 }
 $("#dSh").onclick = function () {
   if (!curArt) return;
-  const url = PREVIEW ? location.href : location.origin + "/" + artHref(curArt);
+  const url = PREVIEW ? location.href : bnStatic(curArt);
   if (typeof navigator.share === "function") navigator.share({ title: curArt.title, text: curArt.summary, url: url }).catch(function () { /* dhiifame */ });
   else copyLink(url);
 };
