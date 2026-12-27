@@ -1760,13 +1760,8 @@ function openReader(id = "") {
     '<span class="kick">' + esc(catName(a.cat)) + "</span><h1>" + esc(a.title) + '</h1><p class="rs">' + esc(a.summary) + "</p>" +
     '<div class="rm"><span>' + T("by") + ": <b>" + esc("Barii News") + "</b></span><span>" + fmtDate(a.date || "") + (a.time ? ", " + a.time : "") + "</span><span>" + minText(readMin(a)) + "</span></div>" +
     mediaHtml(a) + '<div id="aiBox"></div><div class="rb">' + body2html(a.body || "") + "</div>" + appBtn(a) + galleryHtml(a) +
-    '<div class="rend"><span>' + T("share") + "</span>" +
-    '<a class="pill" rel="noopener" href="https://api.whatsapp.com/send?text=' + t + "%20" + u + '">WhatsApp</a>' +
-    '<a class="pill" rel="noopener" href="https://t.me/share/url?url=' + u + "&text=" + t + '">Telegram</a>' +
-    '<a class="pill" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '">Facebook</a>' +
-    '<a class="pill" rel="noopener" href="https://twitter.com/intent/tweet?url=' + u + "&text=" + t + '">X</a>' +
-    '<button class="pill" id="cpL">🔗 ' + T("copy") + "</button></div>";
-  $("#cpL").onclick = function () { copyLink(url); };
+    '<div class="rend"><button class="pill" id="cpL" style="background:#d7141a;color:#fff;border-color:#d7141a;font-weight:700;padding:10px 22px">📤 Share this story</button></div>';
+  $("#cpL").onclick = function () { if (typeof navigator.share === "function") navigator.share({ title: a.title, url: url }).catch(function () {}); else copyLink(url); };
   $("#dAi").classList.remove("on");
   document.title = a.title + " | Barii News";
   rd.classList.add("on"); rd.scrollTop = 0; dock.classList.remove("hide"); lock(true);
